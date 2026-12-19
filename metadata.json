@@ -1,0 +1,6 @@
+{
+  "name": "Global Music",
+  "description": "Multilingual music streaming app with synchronized lyrics, Telugu translations, and Telugu transliteration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

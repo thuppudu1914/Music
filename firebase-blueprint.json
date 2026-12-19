@@ -1,0 +1,154 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated listener profile and preferences stored privately per user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Listener display name." },
+        "email": { "type": "string", "description": "Listener email address." },
+        "photoUrl": { "type": "string", "description": "Optional profile avatar URL." },
+        "preferredLanguage": { "type": "string", "description": "Preferred music language (e.g. Telugu)." },
+        "lyricsFontScale": { "type": "number", "description": "Preferred lyrics font multiplier (0.85 to 1.6)." },
+        "darkMode": { "type": "boolean", "description": "Whether dark mode is enabled." },
+        "audioQuality": { "type": "string", "enum": ["Normal", "High", "Very High", "Lossless", "Spatial"], "description": "Streaming audio quality." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "displayName", "preferredLanguage", "createdAt"]
+    },
+    "FavoriteSong": {
+      "title": "FavoriteSong",
+      "description": "Reference to a song favorited by the user.",
+      "type": "object",
+      "properties": {
+        "songId": { "type": "string", "description": "Catalog song identifier." },
+        "title": { "type": "string", "description": "Song title snapshot." },
+        "artist": { "type": "string", "description": "Artist name snapshot." },
+        "language": { "type": "string", "description": "Primary language of the song." },
+        "addedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["songId", "title", "artist", "language", "addedAt"]
+    },
+    "Playlist": {
+      "title": "Playlist",
+      "description": "User-owned personal playlist.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Playlist title." },
+        "description": { "type": "string", "description": "Playlist description." },
+        "coverKey": { "type": "string", "description": "Bundled drawable cover identifier." },
+        "songIds": { "type": "array", "description": "Bounded list of song IDs (max 100)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["name", "coverKey", "songIds", "createdAt"]
+    },
+    "HistoryEntry": {
+      "title": "HistoryEntry",
+      "description": "Recently played listening history entry.",
+      "type": "object",
+      "properties": {
+        "songId": { "type": "string", "description": "Played song ID." },
+        "title": { "type": "string", "description": "Song title." },
+        "artist": { "type": "string", "description": "Artist name." },
+        "language": { "type": "string", "description": "Song language." },
+        "coverKey": { "type": "string", "description": "Artwork cover key." },
+        "playedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["songId", "title", "artist", "language", "coverKey", "playedAt"]
+    },
+    "Song": {
+      "title": "Song",
+      "description": "Licensed multilingual song catalog entry with synchronized lyrics and Telugu annotations.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Creator/admin UID." },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "DRAFT"], "description": "Catalog visibility." },
+        "title": { "type": "string", "description": "Song title." },
+        "artist": { "type": "string", "description": "Lead singer/artist." },
+        "album": { "type": "string", "description": "Album name." },
+        "movie": { "type": "string", "description": "Movie or film title." },
+        "musicDirector": { "type": "string", "description": "Composer or music director." },
+        "language": { "type": "string", "description": "Song language." },
+        "category": { "type": "string", "description": "Category (Romantic, Devotional, Melody, Classic, Movie, Indie, Pop)." },
+        "durationMs": { "type": "integer", "description": "Track duration in milliseconds." },
+        "coverKey": { "type": "string", "description": "Artwork cover identifier." },
+        "streamUrl": { "type": "string", "description": "Optional authorized HTTPS audio stream URL." },
+        "audioPreset": { "type": "string", "description": "Built-in royalty-free synth composition preset ID." },
+        "playCount": { "type": "integer", "description": "Total play count." },
+        "releaseYear": { "type": "integer", "description": "Release year." },
+        "atmosAvailable": { "type": "boolean", "description": "True only when genuine licensed Dolby Atmos content is present." },
+        "sourceFormat": { "type": "string", "description": "Honest source format label (e.g. Stereo PCM · 44.1 kHz)." },
+        "lyricsLines": { "type": "array", "description": "Synchronized lyrics entries (timeMs, original, teluguTranslation, teluguTransliteration)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["ownerId", "visibility", "title", "artist", "language", "category", "durationMs", "coverKey", "audioPreset", "createdAt"]
+    },
+    "Artist": {
+      "title": "Artist",
+      "description": "Multilingual artist profile in the catalog.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Creator/admin UID." },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "DRAFT"], "description": "Visibility." },
+        "name": { "type": "string", "description": "Artist name." },
+        "primaryLanguage": { "type": "string", "description": "Primary language." },
+        "bio": { "type": "string", "description": "Short biography." },
+        "coverKey": { "type": "string", "description": "Avatar cover key." },
+        "monthlyListeners": { "type": "integer", "description": "Monthly listener count." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["ownerId", "visibility", "name", "primaryLanguage", "coverKey", "createdAt"]
+    },
+    "ContentReport": {
+      "title": "ContentReport",
+      "description": "User-submitted lyrics translation or licensing report.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Reporting user UID." },
+        "songId": { "type": "string", "description": "Reported song ID." },
+        "songTitle": { "type": "string", "description": "Song title snapshot." },
+        "reason": { "type": "string", "description": "Short reason category." },
+        "details": { "type": "string", "description": "Detailed report message." },
+        "status": { "type": "string", "enum": ["OPEN", "RESOLVED"], "description": "Resolution status." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written with FieldValue.serverTimestamp()." }
+      },
+      "required": ["userId", "songId", "songTitle", "reason", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles and listening preferences."
+    },
+    "/users/{userId}/favorites/{songId}": {
+      "schema": { "$ref": "#/entities/FavoriteSong" },
+      "description": "Per-user favorite songs."
+    },
+    "/users/{userId}/playlists/{playlistId}": {
+      "schema": { "$ref": "#/entities/Playlist" },
+      "description": "Per-user custom playlists."
+    },
+    "/users/{userId}/history/{entryId}": {
+      "schema": { "$ref": "#/entities/HistoryEntry" },
+      "description": "Per-user recently played history."
+    },
+    "/songs/{songId}": {
+      "schema": { "$ref": "#/entities/Song" },
+      "description": "Global licensed multilingual song catalog."
+    },
+    "/artists/{artistId}": {
+      "schema": { "$ref": "#/entities/Artist" },
+      "description": "Multilingual artist profiles."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ContentReport" },
+      "description": "Content and translation reports for admin review."
+    }
+  }
+}
